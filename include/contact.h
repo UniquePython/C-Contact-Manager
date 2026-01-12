@@ -38,6 +38,17 @@ typedef struct {
 } ContactList;
 
 
+typedef enum {
+    SEARCH_FIRST_NAME,
+    SEARCH_LAST_NAME,
+    SEARCH_EMAIL,
+    SEARCH_PHONE,
+    SEARCH_CITY,
+    SEARCH_STATE,
+    SEARCH_COUNTRY
+} SearchField;
+
+
 int validate_name(const Name *name);
 int validate_address(const Address *address);
 int validate_contact(const Contact *contact);
@@ -45,6 +56,10 @@ int validate_contactlist(const ContactList *contactlist);
 
 
 int add_contact(ContactList *contactlist, const Contact *contact);
+int contact_field_matches(const Contact *contact, SearchField field, const char *query);
+int find_contact(const ContactList *contactlist, SearchField field, const char *query);
+
+
 void print_contact(const Contact *contact);
 void print_contactlist(const ContactList *contactlist);
 

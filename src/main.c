@@ -17,7 +17,7 @@ int main() {
         "+910000000000"
     };
     Contact debjani = {
-        { "", "", "Bhattacharya" },
+        { "debjani", "", "Bhattacharya" },
         {
             "DD-249, DEVALAY, Street 277,", 
             "AA-I, Newtown", 
@@ -33,5 +33,8 @@ int main() {
     add_contact(&contactlist, &ananyo);
     add_contact(&contactlist, &debjani);
     print_contactlist(&contactlist);
+
+    int idx = find_contact(&contactlist, SEARCH_FIRST_NAME, "debjani");
+    printf("%d", idx);
     return 0;
 }

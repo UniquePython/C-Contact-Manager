@@ -1,6 +1,7 @@
 #include "contact.h"
 
 #include <stdio.h>
+#include <string.h>
 
 
 int validate_name(const Name *name) {
@@ -54,6 +55,49 @@ int add_contact(ContactList *contactlist, const Contact *contact) {
     contactlist->contacts[num_contacts] = *contact;
     contactlist->count++;
     return 1;
+}
+
+
+int contact_field_matches(const Contact *contact, SearchField field, const char *query) {
+    if (!contact || !query) return 0;
+
+    switch (field) {
+        case SEARCH_FIRST_NAME:
+            return strcmp(contact->name.first_name, query) == 0;
+
+        case SEARCH_LAST_NAME:
+            return strcmp(contact->name.last_name, query) == 0;
+
+        case SEARCH_EMAIL:
+            return strcmp(contact->email, query) == 0;
+
+        case SEARCH_PHONE:
+            return strcmp(contact->phone, query) == 0;
+
+        case SEARCH_CITY:
+            return strcmp(contact->address.city, query) == 0;
+
+        case SEARCH_STATE:
+            return strcmp(contact->address.state, query) == 0;
+
+        case SEARCH_COUNTRY:
+            return strcmp(contact->address.country, query) == 0;
+
+        default:
+            return 0;
+    }
+}
+
+
+int find_contact(const ContactList *contactlist, SearchField field, const char *query) {
+    if (!contactlist || !query) return -1;
+
+    for (size_t i = 0; i < contactlist->count; i++) {
+        if (contact_field_matches(&contactlist->contacts[i], field, query)) {
+            return (int)i;
+        }
+    }
+    return -1;
 }
 
 
